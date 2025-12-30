@@ -1,0 +1,176 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #b31a1a; 
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+canvas { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    pointer-events: none; 
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    max-width: 400px; 
+    height: 100vh;
+    position: relative; 
+    margin: 0 auto;
+    text-align: center;
+}
+
+.active { 
+    display: flex; 
+}
+
+/* KOTAK PESAN UMUM */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 80%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 5; 
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+}
+
+/* KHUSUS KARTU PESAN DI HALAMAN 3 (Efek Kaca) */
+#third .card {
+    background: rgba(255, 255, 255, 0.1); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+#mainMessage {
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+    margin-top: 15px;
+    min-height: 120px;
+}
+
+.card h1 { color: #b31a1a; margin-top: 40px; font-size: 32px; }
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 16px;
+}
+
+button {
+    background: #b31a1a;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    z-index: 100;
+    transition: 0.3s;
+}
+
+.btn-white { 
+    background: white; 
+    color: #b31a1a; 
+    margin-top: 30px; 
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+}
+
+/* KLIP MERAH - POSISI MENJEPIT BOX */
+.header-img { 
+    width: 225px; 
+    position: absolute; 
+    top: -2%; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    z-index: 10; 
+    pointer-events: none;
+}
+
+/* HIASAN */
+.deco { position: absolute; z-index: 10; pointer-events: none; }
+.deco1 { width: 140px; top: 25%; right: -50px; transform: rotate(15deg); }
+.deco2 { width: 110px; bottom: 15%; left: -40px; }
+
+/* Kancing Kuning Berputar */
+.deco3 { 
+    width: 65px; 
+    bottom: 18%; 
+    left: 20px; 
+    animation: spin 5s linear infinite; 
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* TYPOGRAPHY HALAMAN 2 */
+.edwardian { 
+    font-size: 70px; 
+    font-family: 'Edwardian Script ITC', cursive, serif; 
+    margin: 10px 0;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ffd700, 0 0 30px #ffd700;
+}
+
+.nexa-gold { 
+    color: #ffd700; 
+    font-size: 35px; 
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 0 0 10px rgba(242, 205, 177, 0.7);
+}
+
+/* SCREEN 4 - PENUTUP (ANIMASI MEWAH & TANPA BG KUNING) */
+.smooth-fade {
+    font-size: 26px;
+    line-height: 1.6;
+    text-align: center;
+    /* Animasi muncul dari blur dan membesar pelan */
+    animation: luxuriousFade 3s ease-out forwards;
+}
+
+@keyframes luxuriousFade {
+    0% {
+        opacity: 0;
+        filter: blur(15px);
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+.watermark { position: absolute; bottom: 20px; right: 20px; opacity: 0.4; font-size: 12px; }
